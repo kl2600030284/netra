@@ -66,3 +66,9 @@ function renderfleet(rovers){
 }
 
 renderfleet(rovers);
+
+document.getElementById("rover-search").addEventListener("input", function(event){
+    const searchTerm = event.target.value.toLowerCase();
+    const filteredRovers = rovers.filter(rover => rover.id.toLowerCase().includes(searchTerm));
+    renderfleet(filteredRovers);
+});
