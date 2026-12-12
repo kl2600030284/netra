@@ -19,6 +19,8 @@ const rovers =[
         {id:"R-06", zone:"Library",status:"Offline", battery:67, temp:28, distance:6.7},
 ];
 
+// =====================Dashboard Update===========================
+
 function updateDashboard(){
 const online=rovers.filter(rover => rover.status==="Online").length;
 const onlineCount=document.getElementById("online-count");
@@ -39,12 +41,13 @@ const alertElement=document.getElementById("alert-count");
 alertElement.textContent=alertCount;
 
 const totalDist=rovers.reduce((sum, rover)=>sum+rover.distance,0);
-// const avg = totalDist/rovers.length;
 const averageDist =document.getElementById("distance-today");
 averageDist.textContent=Math.round(totalDist) + "km";
 };
 
 updateDashboard();
+
+// =====================Fleet Update===========================
 
 function renderfleet(rovers){
     const fleetBody = document.getElementById("fleet-body");
@@ -66,6 +69,8 @@ function renderfleet(rovers){
 }
 
 renderfleet(rovers);
+
+// =====================Search Functionality===========================
 
 document.getElementById("rover-search").addEventListener("input", function(event){
     const searchTerm = event.target.value.toLowerCase();
